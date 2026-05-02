@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConmiGO — Conductores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#f0ede8;padding:1.5rem 1rem;font-family:'DM Sans',sans-serif;min-height:100vh;}
+.card{max-width:460px;margin:0 auto;background:#fff;border-radius:20px;overflow:hidden;border:1px solid #ddd;}
+.hdr{background:#0b1c13;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;}
+.logo{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:#fff;}
+.logo b{color:#5DCAA5;}
+.hlabel{font-size:11px;color:#5DCAA5;letter-spacing:.05em;}
+.bar{height:3px;background:#132b1e;}
+.fill{height:3px;background:#1D9E75;transition:width .4s;}
+.body{padding:26px 24px 22px;}
+.pane{display:none;}
+.pane.on{display:block;}
+.tag{font-size:10px;color:#1D9E75;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;}
+.ttl{font-family:'Syne',sans-serif;font-size:21px;font-weight:800;color:#111;line-height:1.2;margin-bottom:5px;}
+.ttl i{font-style:normal;color:#1D9E75;}
+.sub{font-size:13px;color:#999;margin-bottom:20px;line-height:1.6;}
+.choices{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.ch{padding:12px 14px;border:1.5px solid #e5e5e5;border-radius:10px;cursor:pointer;font-size:14px;color:#333;transition:all .15s;}
+.ch:hover{border-color:#1D9E75;background:#f0faf6;}
+.ch.picked{border-color:#1D9E75;background:#e6f7f0;color:#0b1c13;font-weight:500;}
+.go{display:block;width:100%;padding:14px;border:none;border-radius:10px;font-size:15px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:default;background:#f0f0f0;color:#bbb;transition:background .25s,color .25s,transform .1s;}
+.go.verde{background:#1D9E75!important;color:#fff!important;cursor:pointer!important;}
+.go.verde:hover{background:#0F6E56!important;}
+.go.verde:active{transform:scale(0.98);}
+.ftr{background:#f8f8f8;padding:12px 24px;border-top:1px solid #eee;display:flex;justify-content:space-between;align-items:center;}
+.furl{font-size:11px;color:#ccc;}
+.dots{display:flex;gap:4px;}
+.dot{width:5px;height:5px;border-radius:50%;background:#ddd;}
+.dot.on{background:#1D9E75;width:14px;border-radius:3px;}
+.etbl{background:#f5faf7;border-radius:10px;overflow:hidden;margin:16px 0;}
+.er{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #eaf0ec;font-size:13px;}
+.er:last-child{border:none;background:#e6f7f0;}
+.er span:first-child{color:#888;}
+.er span:last-child{font-weight:500;color:#111;}
+.er:last-child span:first-child{color:#0F6E56;font-weight:500;}
+.ins{border-left:3px solid #1D9E75;border-radius:0 8px 8px 0;background:#f0faf6;padding:11px 14px;font-size:13px;color:#2a5040;line-height:1.6;margin-bottom:18px;}
+.fg{margin-bottom:12px;}
+.fg label{display:block;font-size:12px;color:#999;margin-bottom:4px;font-weight:500;}
+.fg input,.fg select{width:100%;padding:10px 12px;border:1.5px solid #e5e5e5;border-radius:8px;font-size:14px;color:#111;font-family:'DM Sans',sans-serif;outline:none;}
+.fg input:focus,.fg select:focus{border-color:#1D9E75;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.fbdg{display:flex;gap:10px;align-items:center;background:#0b1c13;border-radius:10px;padding:12px 14px;margin-bottom:18px;}
+.fbic{width:34px;height:34px;background:#1D9E75;border-radius:7px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.fbtx{font-size:12px;color:#5DCAA5;line-height:1.5;}
+.fbtx strong{color:#fff;display:block;font-size:13px;}
+.dc{width:56px;height:56px;background:#e6f7f0;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
+.dtl{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#111;margin-bottom:8px;}
+.dsb{font-size:13px;color:#999;line-height:1.6;margin-bottom:16px;}
+.dcard{background:#f5faf7;border-radius:10px;padding:14px;margin-bottom:16px;}
+.dctit{font-size:10px;color:#1D9E75;font-weight:500;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
+.dr{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid #eaf0ec;}
+.dr:last-child{border:none;}
+.dr span:first-child{color:#999;}
+.dr span:last-child{font-weight:500;color:#111;}
+.bnum{font-family:'Syne',sans-serif;font-size:42px;font-weight:800;color:#111;line-height:1;text-align:center;}
+.bnum s{font-size:18px;color:#1D9E75;font-style:normal;}
+.bsub{font-size:13px;color:#999;text-align:center;margin-top:5px;margin-bottom:18px;}
+.bbdg{display:block;text-align:center;background:#e6f7f0;color:#0F6E56;font-size:10px;font-weight:500;padding:3px 10px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="hdr">
+    <div class="logo">Conmi<b>GO</b></div>
+    <div class="hlabel" id="hlabel"></div>
+  </div>
+  <div class="bar"><div class="fill" id="fill" style="width:8%"></div></div>
+  <div class="body">
+
+    <div class="pane on" id="p0">
+      <div class="tag">Bienvenido</div>
+      <div class="ttl">¿Viajás seguido<br>al <i>interior</i>?</div>
+      <p class="sub">Solo te toma 2 minutos. Puede interesarte.</p>
+      <div class="choices">
+        <div class="ch" onclick="jump('p1')">Sí, viajo bastante al interior</div>
+        <div class="ch" onclick="jump('p1')">De vez en cuando, sí</div>
+      </div>
+    </div>
+
+    <div class="pane" id="p1">
+      <div class="tag">Paso 1 de 5</div>
+      <div class="ttl">¿Con qué frecuencia<br>hacés esos <i>viajes</i>?</div>
+      <p class="sub">Cualquier frecuencia funciona con ConmiGO.</p>
+      <div class="choices" id="c1">
+        <div class="ch" onclick="sel(this,'c1','freq','alta','g1')">Varias veces por semana</div>
+        <div class="ch" onclick="sel(this,'c1','freq','media','g1')">2 a 3 veces por mes</div>
+        <div class="ch" onclick="sel(this,'c1','freq','baja','g1')">Una vez por mes</div>
+        <div class="ch" onclick="sel(this,'c1','freq','ocas','g1')">Ocasionalmente</div>
+      </div>
+      <button class="go" id="g1" onclick="goNext(this,'p2')">Continuar →</button>
+    </div>
+
+    <div class="pane" id="p2">
+      <div class="tag">Paso 2 de 5</div>
+      <div class="ttl">¿A qué zona viajás<br><i>más seguido</i>?</div>
+      <p class="sub">Nos ayuda a saber dónde hay más demanda.</p>
+      <div class="choices" id="c2">
+        <div class="ch" onclick="sel(this,'c2','zona','litoral','g2')">Litoral — Colonia, Paysandú, Salto</div>
+        <div class="ch" onclick="sel(this,'c2','zona','norte','g2')">Norte — Rivera, Artigas, Tacuarembó</div>
+        <div class="ch" onclick="sel(this,'c2','zona','este','g2')">Este — Maldonado, Rocha, Treinta y Tres</div>
+        <div class="ch" onclick="sel(this,'c2','zona','centro','g2')">Centro — Canelones, Florida, Durazno</div>
+        <div class="ch" onclick="sel(this,'c2','zona','variado','g2')">Varios destinos distintos</div>
+      </div>
+      <button class="go" id="g2" onclick="goNext(this,'p3')">Continuar →</button>
+    </div>
+
+    <div class="pane" id="p3">
+      <div class="tag">Paso 3 de 5</div>
+      <div class="ttl">¿Qué tipo de vehículo<br>usás para <i>viajar</i>?</div>
+      <p class="sub">Define cuántos paquetes podés llevar por viaje.</p>
+      <div class="choices" id="c3">
+        <div class="ch" onclick="sel(this,'c3','veh','auto','g3')">Auto — baúl estándar</div>
+        <div class="ch" onclick="sel(this,'c3','veh','suv','g3')">SUV o camioneta — más espacio</div>
+        <div class="ch" onclick="sel(this,'c3','veh','furgon','g3')">Utilitario o furgón</div>
+      </div>
+      <button class="go" id="g3" onclick="goNext(this,'p4')">Continuar →</button>
+    </div>
+
+    <div class="pane" id="p4">
+      <div class="tag">Paso 4 de 5</div>
+      <div class="ttl">¿Qué sería más<br><i>importante</i> para vos?</div>
+      <p class="sub">Nos ayuda a construir lo que los conductores necesitan.</p>
+      <div class="choices" id="c4">
+        <div class="ch" onclick="sel(this,'c4','prior','cobro','g4')">Cobrar rápido y seguro</div>
+        <div class="ch" onclick="sel(this,'c4','prior','control','g4')">Saber exactamente qué transporto</div>
+        <div class="ch" onclick="sel(this,'c4','prior','flex','g4')">Poder aceptar o rechazar cada envío</div>
+        <div class="ch" onclick="sel(this,'c4','prior','app','g4')">Una app simple, sin complicaciones</div>
+      </div>
+      <button class="go" id="g4" onclick="goNext(this,'p5')">Continuar →</button>
+    </div>
+
+    <div class="pane" id="p5">
+      <div class="tag">Paso 5 de 5</div>
+      <div class="ttl">Si todo estuviera listo,<br>¿te <i>sumarías</i>?</div>
+      <p class="sub">Sé honesto, nos ayuda a construir algo que funcione de verdad.</p>
+      <div class="choices" id="c5">
+        <div class="ch" onclick="sel(this,'c5','intent','si','g5')">Sí, quiero ser de los primeros</div>
+        <div class="ch" onclick="sel(this,'c5','intent','quiza','g5')">Quizás, dependería de los detalles</div>
+        <div class="ch" onclick="sel(this,'c5','intent','info','g5')">Necesito más información antes</div>
+      </div>
+      <button class="go" id="g5" onclick="goNext(this,'pcalc')">Ver cuánto puedo ganar →</button>
+    </div>
+
+    <div class="pane" id="pcalc">
+      <div class="tag">Tu potencial estimado</div>
+      <div class="bbdg">Ingreso extra por mes</div>
+      <div class="bnum"><s>$U </s><span id="clo">0</span>–<span id="chi">0</span></div>
+      <div class="bsub" id="cusd"></div>
+      <div class="etbl" id="ctbl"></div>
+      <div class="ins" id="cins"></div>
+      <button class="go verde" onclick="jump('preg')">Quiero registrarme →</button>
+    </div>
+
+    <div class="pane" id="preg">
+      <div class="tag">Registro</div>
+      <div class="ttl">Reservá tu lugar<br>antes del <i>lanzamiento</i></div>
+      <div class="fbdg">
+        <div class="fbic"><svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M9 2l1.8 3.6L15 6.5l-3 2.9.7 4.1L9 11.5l-3.7 1.9.7-4.1-3-2.9 4.2-.9L9 2z" fill="#fff"/></svg></div>
+        <div class="fbtx"><strong>Conductor fundador ConmiGO</strong>Acceso prioritario al lanzamiento.</div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Nombre</label><input type="text" id="fn" placeholder="Tu nombre"></div>
+        <div class="fg"><label>Celular</label><input type="tel" id="fc" placeholder="09X XXX XXX"></div>
+      </div>
+      <div class="fg"><label>Email (opcional)</label><input type="email" id="fe" placeholder="tu@correo.com"></div>
+      <div class="fr">
+        <div class="fg"><label>Frecuencia</label>
+          <select id="ff"><option value="">Seleccioná</option><option>Varias veces/semana</option><option>2–3 veces/mes</option><option>Una vez/mes</option><option>Ocasionalmente</option></select>
+        </div>
+        <div class="fg"><label>Vehículo</label>
+          <select id="fv"><option value="">Seleccioná</option><option>Auto</option><option>SUV o camioneta</option><option>Utilitario o furgón</option></select>
+        </div>
+      </div>
+      <div class="fg"><label>Ruta habitual</label><input type="text" id="fr2" placeholder="Ej: Montevideo → Salto"></div>
+      <button class="go verde" onclick="submit()" style="margin-top:4px">Confirmar registro →</button>
+    </div>
+
+    <div class="pane" id="pdone">
+      <div style="text-align:center;padding:8px 0;">
+        <div class="dc">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="12" stroke="#1D9E75" stroke-width="2"/><path d="M7 13l4 4 8-8" stroke="#1D9E75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="dtl" id="dtl">¡Estás anotado!</div>
+        <p class="dsb">Sos parte del grupo de conductores fundadores. Te contactamos antes del lanzamiento con las condiciones exclusivas.</p>
+        <div class="dcard">
+          <div class="dctit">Tu resumen</div>
+          <div id="drows"></div>
+        </div>
+        <p style="font-size:12px;color:#bbb;line-height:1.6;">Si conocés alguien que viaje al interior, compartile ConmiGO.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="ftr">
+    <div class="furl">conmigo.uy</div>
+    <div class="dots" id="dotrow"></div>
+  </div>
+</div>
+
+<script>
+var R={};
+var FD={alta:{l:'Varias veces/semana',lo:8400,hi:14000},media:{l:'2–3 veces/mes',lo:4800,hi:8000},baja:{l:'Una vez/mes',lo:1800,hi:3200},ocas:{l:'Ocasionalmente',lo:700,hi:1400}};
+var VD={auto:{l:'Auto',m:1,p:'2–3'},suv:{l:'SUV/camioneta',m:1.5,p:'4–6'},furgon:{l:'Furgón',m:2.2,p:'8–12'}};
+var ZI={litoral:'El litoral es una de las rutas con más demanda de envíos en Uruguay. Vas a tener paquetes disponibles casi cada vez que salgas.',norte:'El norte del país tiene poca cobertura logística. Como conductor en esa ruta, vas a ser muy buscado.',este:'La zona este tiene demanda constante y picos altos en temporada de verano.',centro:'Al conectar el centro del país, vas a tener acceso a la mayor variedad de destinos.',variado:'Al viajar a distintos destinos, vas a poder aprovechar la mayor variedad de paquetes de ConmiGO.'};
+var PROG={p0:8,p1:20,p2:34,p3:48,p4:62,p5:76,pcalc:84,preg:92,pdone:100};
+var DSTEPS=['p1','p2','p3','p4','p5'];
+function jump(id){
+  var all=document.querySelectorAll('.pane');
+  for(var i=0;i<all.length;i++) all[i].classList.remove('on');
+  document.getElementById(id).classList.add('on');
+  document.getElementById('fill').style.width=(PROG[id]||8)+'%';
+  var lbls={p1:'Paso 1 de 5',p2:'Paso 2 de 5',p3:'Paso 3 de 5',p4:'Paso 4 de 5',p5:'Paso 5 de 5',pcalc:'Tu estimación',preg:'Registro',pdone:'Completado'};
+  document.getElementById('hlabel').textContent=lbls[id]||'';
+  var idx=DSTEPS.indexOf(id);
+  var dr=document.getElementById('dotrow');
+  dr.innerHTML='';
+  for(var j=0;j<DSTEPS.length;j++){var d=document.createElement('div');d.className='dot'+(j===idx?' on':'');dr.appendChild(d);}
+  if(id==='pcalc') buildCalc();
+  window.scrollTo(0,0);
+}
+function sel(el,cid,key,val,gid){
+  R[key]=val;
+  var items=document.getElementById(cid).querySelectorAll('.ch');
+  for(var i=0;i<items.length;i++) items[i].classList.remove('picked');
+  el.classList.add('picked');
+  var btn=document.getElementById(gid);
+  btn.style.background='#1D9E75';
+  btn.style.color='#ffffff';
+  btn.style.cursor='pointer';
+  btn.setAttribute('data-ready','1');
+}
+function goNext(btn,next){if(btn.getAttribute('data-ready')==='1') jump(next);}
+function buildCalc(){
+  var fk=R.freq||'baja',vk=R.veh||'auto';
+  var f=FD[fk],v=VD[vk];
+  var lo=Math.round(f.lo*v.m),hi=Math.round(f.hi*v.m);
+  document.getElementById('clo').textContent=lo.toLocaleString();
+  document.getElementById('chi').textContent=hi.toLocaleString();
+  document.getElementById('cusd').textContent='Aprox. USD '+Math.round(lo/43)+' - '+Math.round(hi/43)+' al mes';
+  document.getElementById('ctbl').innerHTML=er('Frecuencia',f.l)+er('Vehiculo',v.l)+er('Paquetes por viaje',v.p)+er('Estimacion anual','$U '+(lo*12).toLocaleString()+' - '+(hi*12).toLocaleString());
+  document.getElementById('cins').textContent=ZI[R.zona||'variado'];
+}
+function er(l,v){return'<div class="er"><span>'+l+'</span><span>'+v+'</span></div>';}
+function submit(){
+  var n=document.getElementById('fn').value.trim();
+  var c=document.getElementById('fc').value.trim();
+  if(!n||!c){alert('Por favor completa nombre y celular.');return;}
+  var first=n.split(' ')[0];
+  document.getElementById('dtl').textContent='Listo, '+first+'!';
+  var fk=R.freq||'baja',vk=R.veh||'auto';
+  var lo=Math.round(FD[fk].lo*VD[vk].m),hi=Math.round(FD[fk].hi*VD[vk].m);
+  var rows=[['Nombre',n],['Celular',c]];
+  var em=document.getElementById('fe').value.trim();
+  var rt=document.getElementById('fr2').value.trim();
+  if(em) rows.push(['Email',em]);
+  if(rt) rows.push(['Ruta',rt]);
+  rows.push(['Ingreso estimado','$U '+lo.toLocaleString()+' - '+hi.toLocaleString()+'/mes']);
+  var html='';
+  for(var i=0;i<rows.length;i++) html+='<div class="dr"><span>'+rows[i][0]+'</span><span>'+rows[i][1]+'</span></div>';
+  document.getElementById('drows').innerHTML=html;
+  jump('pdone');
+}
+</script>
+</body>
+</html>
